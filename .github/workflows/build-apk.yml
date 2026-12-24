@@ -1,0 +1,65 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]  # 推送代码到 main / master 分支自动触发构建
+  workflow_dispatch:            # 允许在 GitHub 网页界面手动点击 "Run workflow"
+
+jobs:
+  build-apk:
+    name: Build & Package Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 检出仓库代码
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. 配置 Java JDK 21（Temurin）
+      - name: Set up Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      # 3. 直接使用系统预装的 Android SDK，仅静默接受许可协议
+      #    （避免引入第三方 setup-android Action 触发 sdkmanager 冲突）
+      - name: Accept Android SDK Licenses
+        run: |
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
+      # 4. 还原 debug.keystore（仓库默认通过 .gitignore 忽略 *.keystore，需由 base64 还原）
+      - name: Restore Debug Keystore
+        run: |
+          if [ ! -f "debug.keystore" ]; then
+            if [ -f "debug.keystore.base64" ]; then
+              tr -d '\r\n ' < debug.keystore.base64 | base64 -d > debug.keystore
+              echo "Restored debug.keystore from debug.keystore.base64"
+            else
+              keytool -genkeypair -v \
+                -keystore debug.keystore \
+                -storepass android \
+                -alias androiddebugkey \
+                -keypass android \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US"
+              echo "Generated fallback debug.keystore"
+            fi
+          fi
+
+      # 5. 使用 Gradle 9 Wrapper 编译原生 Kotlin/Compose Debug APK
+      - name: Build Debug APK with Gradle
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleDebug --stacktrace
+
+      # 6. 上传 APK 产物至 Actions Artifacts 供下载
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zhiyu-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14

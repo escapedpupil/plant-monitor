@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">植屿</string>
+    <string name="app_subtitle">你的安静屏幕植物园</string>
+
+    <!-- Navigation -->
+    <string name="nav_garden">植屿</string>
+    <string name="nav_stats">统计</string>
+    <string name="nav_categories">分类</string>
+    <string name="nav_diary">日记</string>
+
+    <!-- Onboarding / Permission -->
+    <string name="permission_title">在手掌里，种下一座安静的岛</string>
+    <string name="permission_body">「植屿」100% 单机离线运行，零账号、零网络。仅统计你解锁亮屏且处于前台的应用时长，并自动将其化作植物的不同生长途径。</string>
+    <string name="permission_privacy_chip">纯本地存储 · 不上传任何数据</string>
+    <string name="permission_grant_button">开启「使用情况访问」权限</string>
+    <string name="permission_check_again">我已开启，立即同步</string>
+    <string name="permission_revoked_banner">使用情况访问权限已关闭，暂停自动统计中</string>
+    <string name="permission_how_to_step">点击后在系统列表中找到「植屿」并允许访问使用情况</string>
+
+    <!-- Garden -->
+    <string name="garden_settings_cd">目标与提醒设置</string>
+    <string name="garden_sync_cd">立即同步解锁时长</string>
+    <string name="garden_plant_cd">我的陪伴植物，点击查看五维形态解读</string>
+    <string name="garden_today_label">今日解锁前台</string>
+    <string name="garden_goal_prefix">目标 %1$s</string>
+    <string name="garden_never_wither_badge">永不枯萎 · 五途共生</string>
+    <string name="garden_pathway_section">五维生长途径</string>
+    <string name="garden_no_usage_yet">今天还没累积到解锁使用时长，去日常使用手机后再回来看看，植屿会自动悄悄长大。</string>
+
+    <!-- Stats -->
+    <string name="stats_title">使用洞察</string>
+    <string name="stats_tab_today">今日</string>
+    <string name="stats_tab_week">近7天</string>
+    <string name="stats_tab_month">本月</string>
+    <string name="stats_empty_today">今日暂无可统计的解锁前台记录</string>
+    <string name="stats_category_share">分类占比</string>
+    <string name="stats_top_apps">应用运行时长排行</string>
+    <string name="stats_trend_title">分类堆叠趋势</string>
+    <string name="stats_avg_daily">日均解锁</string>
+    <string name="stats_dominant_pathway">最常相伴</string>
+    <string name="stats_total_period">累计时长</string>
+
+    <!-- Categories -->
+    <string name="categories_title">应用与分类</string>
+    <string name="categories_search_hint">搜索应用名称或包名</string>
+    <string name="categories_filter_all">全部</string>
+    <string name="categories_filter_unconfirmed">待确认</string>
+    <string name="categories_badge_manual">手动</string>
+    <string name="categories_badge_auto">系统</string>
+    <string name="categories_badge_unconfirmed">待确认</string>
+    <string name="categories_sheet_title">选择归属分类</string>
+    <string name="categories_reset_auto">恢复系统自动识别</string>
+    <string name="categories_empty">没有找到匹配的应用</string>
+
+    <!-- Diary -->
+    <string name="diary_title">成长日记</string>
+    <string name="diary_subtitle">记录每一次陪伴、抽叶、开花与阶段跃迁</string>
+    <string name="diary_empty">植屿正安静等待你的第一段日常陪伴，每天都会自动为你写下成长手账。</string>
+
+    <!-- Settings -->
+    <string name="settings_title">目标与提醒</string>
+    <string name="settings_back_cd">返回</string>
+    <string name="settings_plant_nickname">陪伴植物昵称</string>
+    <string name="settings_daily_goal">每日总使用目标</string>
+    <string name="settings_daily_goal_hint">仅作温柔提醒参考，超出不会扣除经验或让植物枯萎</string>
+    <string name="settings_notification_master">开启本地温柔提醒</string>
+    <string name="settings_notification_permission_hint">需要通知权限，用于在达成或超过目标时发送轻声提示</string>
+    <string name="settings_category_thresholds">分分类提醒阈值（可选）</string>
+    <string name="settings_dnd_title">免打扰时段</string>
+    <string name="settings_privacy_section">隐私与权限</string>
+    <string name="settings_usage_perm_label">使用情况访问权限</string>
+    <string name="settings_perm_granted">已授权</string>
+    <string name="settings_perm_missing">未授权</string>
+    <string name="settings_offline_note">本应用不声明联网权限，所有数据仅保存在本机 Room 数据库与偏好设置中。</string>
+    <string name="settings_sync_now">立即重新扫描今日记录</string>
+    <string name="settings_theme_label">界面外观</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">暖阳纸色</string>
+    <string name="settings_theme_dark">温室夜色</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">植屿温柔提醒</string>
+    <string name="notif_channel_desc">每日使用目标与分类提醒通知</string>
+    <string name="notif_daily_goal_title">今天的植屿已经吸饱阳光啦</string>
+    <string name="notif_daily_goal_text">今日解锁使用已达 %1$s，给眼睛放个小假，让植物陪你静静呼吸一会儿吧。</string>
+    <string name="notif_category_title">%1$s 途径已达成今日提醒</string>
+    <string name="notif_category_text">今日「%1$s」累计 %2$s，已为植屿带来满满%3$s养分。</string>
+</resources>

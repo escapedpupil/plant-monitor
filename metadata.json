@@ -1,0 +1,6 @@
+{
+  "name": "植屿",
+  "description": "单机离线解锁时长统计与五维非惩罚植物养成陪伴应用",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
